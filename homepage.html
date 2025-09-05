@@ -61,45 +61,100 @@
 </header>
   
 <!-- Hero Section -->
-<section class="hero">
-  <div class="hero-content">
-    <!-- Background gradient as base -->
-    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgb(0, 87, 118) 0%, rgba(0, 87, 118, 0.9) 100%); z-index: 1;"></div>
+<section class="hero" style="position: relative; height: 100vh; overflow: hidden;">
+  <!-- Video Element (hidden by default) -->
+  <video id="heroVideo" muted loop playsinline preload="metadata" 
+         poster="images/soccer-field-hero.png" 
+         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; display: none;">
+    <source src="https://cdn.mixkit.co/videos/preview/mixkit-soccer-ball-on-the-field-4055-large.mp4" type="video/mp4">
+    <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236a2ace913e4204f0c2b86a3bb25630e2bfd6f5&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+  </video>
+  
+  <!-- Poster Image with Play Button -->
+  <div id="videoPoster" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0, 87, 118, 0.4), rgba(0, 87, 118, 0.3)), url('images/soccer-field-hero.png'); background-size: cover; background-position: center; z-index: 2; cursor: pointer;">
     
-    <!-- Video overlay -->
-    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; opacity: 0.6;">
-      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
-    </video>
+    <!-- Play Button -->
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;">
+      <div style="width: 100px; height: 100px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 32px rgba(0,0,0,0.3);" 
+           onmouseover="this.style.transform='scale(1.1)'; this.style.background='rgba(255,255,255,1)'" 
+           onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.9)'">
+        <i class="fas fa-play" style="font-size: 2.5rem; color: rgb(0, 87, 118); margin-left: 8px;"></i>
+      </div>
+      <p style="color: white; text-align: center; margin-top: 1rem; font-size: 1.1rem; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Watch Training in Action</p>
+    </div>
     
     <!-- Content overlay -->
-    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; z-index: 10;">
-      <h1 style="font-size: 4rem; font-weight: 700; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Less injuries, better performance</h1>
-      <p style="font-size: 1.5rem; font-weight: 400; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Evidence-based training for athletes</p>
+    <div style="position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; z-index: 5; max-width: 800px;">
+      <h1 style="font-size: 4rem; font-weight: 700; margin-bottom: 1rem; text-shadow: 3px 3px 6px rgba(0,0,0,0.8);" data-translate="homepage.hero_title">Evidence-Based Sports Training for Athletes and Coaches</h1>
+      <p style="font-size: 1.3rem; font-weight: 400; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);" data-translate="homepage.hero_subtitle">Reduce injuries, enhance performance, and build stronger athletes with professional training programs designed by experts.</p>
     </div>
+  </div>
+  
+  <!-- Video Controls (hidden by default) -->
+  <div id="videoControls" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10; display: none;">
+    <button id="pauseBtn" style="background: rgba(255,255,255,0.9); border: none; border-radius: 50px; padding: 12px 24px; font-size: 1rem; font-weight: 600; color: rgb(0, 87, 118); cursor: pointer; margin-right: 15px; transition: all 0.3s ease;">
+      <i class="fas fa-pause"></i> Pause
+    </button>
+    <button id="closeVideoBtn" style="background: rgba(0,0,0,0.7); border: none; border-radius: 50px; padding: 12px 24px; font-size: 1rem; font-weight: 600; color: white; cursor: pointer; transition: all 0.3s ease;">
+      <i class="fas fa-times"></i> Close
+    </button>
   </div>
 </section>
 
 <script>
-// Ensure video plays properly
+// Peloton-style click-to-play video functionality
 document.addEventListener('DOMContentLoaded', function() {
   const video = document.getElementById('heroVideo');
+  const poster = document.getElementById('videoPoster');
+  const controls = document.getElementById('videoControls');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const closeBtn = document.getElementById('closeVideoBtn');
   
-  video.addEventListener('loadeddata', function() {
+  // Play video when poster is clicked
+  poster.addEventListener('click', function() {
+    // Hide poster and show video
+    poster.style.display = 'none';
+    video.style.display = 'block';
+    controls.style.display = 'block';
+    
+    // Play video
     video.play().catch(function(error) {
-      console.log('Video autoplay failed:', error);
-      // Fallback: hide video if it fails to play
-      video.style.opacity = '0';
+      console.log('Video play failed:', error);
+      // Fallback: show poster again
+      poster.style.display = 'block';
+      video.style.display = 'none';
+      controls.style.display = 'none';
     });
   });
   
-  // Force play on user interaction if autoplay failed
-  document.addEventListener('click', function() {
+  // Pause/Play button functionality
+  pauseBtn.addEventListener('click', function() {
     if (video.paused) {
-      video.play().catch(function(error) {
-        console.log('Video play failed:', error);
-      });
+      video.play();
+      pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+    } else {
+      video.pause();
+      pauseBtn.innerHTML = '<i class="fas fa-play"></i> Play';
     }
-  }, { once: true });
+  });
+  
+  // Close video and return to poster
+  closeBtn.addEventListener('click', function() {
+    video.pause();
+    video.currentTime = 0; // Reset to beginning
+    video.style.display = 'none';
+    controls.style.display = 'none';
+    poster.style.display = 'block';
+    pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+  });
+  
+  // Video ended - return to poster
+  video.addEventListener('ended', function() {
+    video.style.display = 'none';
+    controls.style.display = 'none';
+    poster.style.display = 'block';
+    pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+  });
 });
 </script>
 
