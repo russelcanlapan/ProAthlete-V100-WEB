@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/jaf2wqx.css">
+  <script src="translations.js"></script>
 </head>
 <body>
 
@@ -38,10 +39,10 @@
           </a>
         </div>
       </li>
-      <li class="nav-item"><a href="Features.html">Features</a></li>
-      <li class="nav-item"><a href="Pricing.html">Pricing</a></li>
-      <li class="nav-item"><a href="About.html">About</a></li>
-      <li class="nav-item"><a href="francais-home.html">Français</a></li>
+      <li class="nav-item"><a href="Features.html" data-translate="nav.features">Features</a></li>
+      <li class="nav-item"><a href="Pricing.html" data-translate="nav.pricing">Pricing</a></li>
+      <li class="nav-item"><a href="About.html" data-translate="nav.about">About</a></li>
+      <li class="nav-item"><a href="#" onclick="setLanguage(currentLanguage === 'en' ? 'fr' : 'en'); return false;" data-translate="nav.language">Français</a></li>
     </ul>
 
     <!-- Social Icons -->

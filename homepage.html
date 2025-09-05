@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/jaf2wqx.css">
+  <script src="translations.js"></script>
 </head>
 <body>
 
@@ -20,28 +21,28 @@
     <!-- Navigation Links -->
     <ul class="nav-list">
       <li class="nav-item dropdown">
-        <a href="#" class="dropdown-button">Sports</a>
+        <a href="#" class="dropdown-button" data-translate="nav.sports">Sports</a>
         <div class="dropdown-menu">
           <a href="Basketball.html">
             <div class="sport-mini-card">
               <span class="sport-icon">🏀</span>
-              <h4>Basketball</h4>
-              <p>Training programs for basketball players and teams</p>
+              <h4 data-translate="sports_dropdown.basketball.title">Basketball</h4>
+              <p data-translate="sports_dropdown.basketball.description">Training programs for basketball players and teams</p>
             </div>
           </a>
           <a href="Soccer.html">
             <div class="sport-mini-card">
               <span class="sport-icon">⚽</span>
-              <h4>Soccer</h4>
-              <p>Specialized training for soccer athletes</p>
+              <h4 data-translate="sports_dropdown.soccer.title">Soccer</h4>
+              <p data-translate="sports_dropdown.soccer.description">Specialized training for soccer athletes</p>
             </div>
           </a>
         </div>
       </li>
-      <li class="nav-item"><a href="Features.html">Features</a></li>
-      <li class="nav-item"><a href="Pricing.html">Pricing</a></li>
-      <li class="nav-item"><a href="About.html">About</a></li>
-      <li class="nav-item"><a href="francais-home.html">Français</a></li>
+      <li class="nav-item"><a href="Features.html" data-translate="nav.features">Features</a></li>
+      <li class="nav-item"><a href="Pricing.html" data-translate="nav.pricing">Pricing</a></li>
+      <li class="nav-item"><a href="About.html" data-translate="nav.about">About</a></li>
+      <li class="nav-item"><a href="#" onclick="setLanguage(currentLanguage === 'en' ? 'fr' : 'en'); return false;" data-translate="nav.language">Français</a></li>
     </ul>
 
     <!-- Social Icons -->
@@ -105,8 +106,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Main Content Section -->
 <section class="hero-homepage">
   <div class="overlay">
-    <h1>Less injuries, better performance</h1>
-    <h2>Evidence-based, sport-specific training to keep athletes healthy and performing at their best.</h2>
+    <h1 data-translate="homepage.hero_title">Evidence-Based Sports Training for Athletes and Coaches</h1>
+    <h2 data-translate="homepage.hero_subtitle">Reduce injuries, enhance performance, and build stronger athletes with professional training programs designed by experts.</h2>
     
     <!-- Features Grid -->
     <div class="features-grid">
@@ -115,9 +116,9 @@ document.addEventListener('DOMContentLoaded', function() {
           <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
             <i class="fas fa-shield-alt" style="color: white; font-size: 1.2rem;"></i>
           </div>
-          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">Injury Prevention</h3>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;" data-translate="homepage.feature2.title">Injury Prevention Focus</h3>
         </div>
-        <p>Training, warm-up and recovery programs including neuromuscular exercises, built by sports medicine professionals to reduce the most common injuries in youth and elite athletes.</p>
+        <p data-translate="homepage.feature2.description">Evidence-based protocols to keep athletes healthy and performing</p>
       </div>
       
       <div class="feature-card">
@@ -125,9 +126,9 @@ document.addEventListener('DOMContentLoaded', function() {
           <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
             <i class="fas fa-running" style="color: white; font-size: 1.2rem;"></i>
           </div>
-          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">Sport-Specific Programming</h3>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;" data-translate="homepage.feature1.title">Sport-Specific Programs</h3>
         </div>
-        <p>Training tailored for basketball and soccer players (and more sports to come) with progressions, warm-ups, and strength programs.</p>
+        <p data-translate="homepage.feature1.description">Tailored training designed for your specific sport and skill level</p>
       </div>
       
       <div class="feature-card">
@@ -135,9 +136,9 @@ document.addEventListener('DOMContentLoaded', function() {
           <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
             <i class="fas fa-users" style="color: white; font-size: 1.2rem;"></i>
           </div>
-          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">For Coaches & Athletes</h3>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;" data-translate="homepage.feature3.title">Expert-Designed Content</h3>
         </div>
-        <p>Tools for team-wide implementation or individual progress, on and off the court.</p>
+        <p data-translate="homepage.feature3.description">Professional programs created by certified trainers and therapists</p>
       </div>
       
       <div class="feature-card">

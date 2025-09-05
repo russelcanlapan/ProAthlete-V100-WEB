@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/jaf2wqx.css">
+  <script src="translations.js"></script>
 </head>
 <body>
 
@@ -20,7 +21,7 @@
     <!-- Navigation Links -->
     <ul class="nav-list">
       <li class="nav-item dropdown">
-        <a href="#" class="dropdown-button">Sports</a>
+        <a href="#" class="dropdown-button" data-translate="nav.sports">Sports</a>
         <div class="dropdown-menu">
           <a href="Basketball.html">
             <div class="sport-mini-card">
@@ -38,10 +39,10 @@
           </a>
         </div>
       </li>
-      <li class="nav-item"><a href="Features.html">Features</a></li>
-      <li class="nav-item"><a href="Pricing.html">Pricing</a></li>
-      <li class="nav-item"><a href="About.html">About</a></li>
-      <li class="nav-item"><a href="francais-home.html">Français</a></li>
+      <li class="nav-item"><a href="Features.html" data-translate="nav.features">Features</a></li>
+      <li class="nav-item"><a href="Pricing.html" data-translate="nav.pricing">Pricing</a></li>
+      <li class="nav-item"><a href="About.html" data-translate="nav.about">About</a></li>
+      <li class="nav-item"><a href="#" onclick="setLanguage(currentLanguage === 'en' ? 'fr' : 'en'); return false;" data-translate="nav.language">Français</a></li>
     </ul>
 
     <!-- Social Icons -->
@@ -62,8 +63,8 @@
 <!-- Hero Section -->
 <section class="hero-homepage">
   <div class="overlay">
-    <h1>Features</h1>
-    <h2>Comprehensive training solutions for athletes and coaches</h2>
+    <h1 data-translate="features.title">Features</h1>
+    <h2 data-translate="features.subtitle">Comprehensive training solutions for athletes and coaches</h2>
   </div>
 </section>
 
