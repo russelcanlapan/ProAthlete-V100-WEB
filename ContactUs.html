@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Athlete</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<header class="main-header">
+  <nav class="nav-container">
+    <!-- Logo -->
+    <a href="homepage.html" class="logo-link">
+      <img src="logos/White on DarkBlue.png" alt="Logo" class="logo">
+    </a>
+
+    <!-- Navigation Links -->
+    <ul class="nav-list">
+      <li class="nav-item dropdown">
+        <a href="#" class="dropdown-button">Sports ▾</a>
+        <div class="dropdown-menu">
+          <a href="Basketball.html">Basketball</a>
+          <a href="Soccer.html">Soccer</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="Features.html">Features</a></li>
+      <li class="nav-item"><a href="Pricing.html">Pricing</a></li>
+      <li class="nav-item"><a href="About.html">About</a></li>
+      <li class="nav-item"><a href="francais-home.html">Français</a></li>
+    </ul>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+      <a href="https://www.facebook.com/proathletebasketball/" target="_blank"><i class="fab fa-facebook fa-2x"></i></a>
+      <a href="https://www.instagram.com/proathletebasketball/" target="_blank"><i class="fab fa-instagram fa-2x"></i></a>
+      <a href="https://www.youtube.com/@proathlete5342" target="_blank"><i class="fab fa-youtube fa-2x"></i></a>
+    </div>
+  </nav>
+</header>
+  
+<section class="contact-section">
+  <h1>Contact us</h1>
+  <hr class="heading-underline">
+
+  <form class="contact-form" action="#" method="post">
+    <label for="name">* Full name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">* Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="message">* Your message</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+
+    <div class="captcha-box">
+      <!-- Google reCAPTCHA -->
+      <div class="g-recaptcha" data-sitekey="YOUR_SITE_KEY"></div>
+    </div>
+
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+  <div class="form-row contact-info">
+  <label></label>
+  <div>
+    <h3>Other Contact Info:</h3>
+    <p>📧 Email: <a href="mailto:elyse@proathlete.ca">elyse@proathlete.ca</a></p>
+    <p>📍 Location: Montreal, Canada</p>
+    <p>📱 Follow Us: 
+      <a href="https://www.instagram.com/proathletebasketball/" target="_blank">ProAthlete Instagram</a> | 
+      <a href="https://www.instagram.com/proathlete.app/" target="_blank">ProAthlethe Instagram App</a>
+    </p>
+    <p><em>Get in Touch — We're Just a Message Away</em></p>
+  </div>
+</section>
+
+  <footer class="main-footer">
+    <div class="foooter-left">
+      <a href="homepage.html"><img src="logos/White on DarkBlue.png" alt="Logo" class="logo"></a>
+      <p>&copy; PRO ATHLETE 2025. All rights reserved.</p>
+    </div>
+    <div class="footer-right">
+      <a href="ContactUs.html"> Contact Us</a>
+      <a href="termsandcond.html"> Privacy Policy and Terms and Conditions</a>
+    </div>
+  </footer>
+
+
+  <!--Scripts-->
+  <script>fetch('/content/contact.md')
+  .then(res => res.text())
+  .then(data => {
+    const content = window.frontMatterParser(data);
+
+    document.querySelector('.contact-section h1').textContent = content.title;
+    document.querySelector('.contact-info em').textContent = content.subtitle;
+    document.querySelector('.contact-info a[href^="mailto"]').textContent = content.email;
+    document.querySelector('.contact-info a[href^="mailto"]').href = "mailto:" + content.email;
+    document.querySelector('.contact-info').innerHTML += `<p>📍 Location: ${content.location}</p>`;
+    document.querySelectorAll('.contact-info a')[1].href = content.instagram1;
+    document.querySelectorAll('.contact-info a')[2].href = content.instagram2;
+  });
+  </script>
+  <script src="script.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.6.0/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="cms-content.js"></script>
+  <!-- Google recaptcha Script -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</body>
+</html>

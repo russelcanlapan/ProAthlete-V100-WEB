@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Athlete - Less injuries, better performance</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/jaf2wqx.css">
+</head>
+<body>
+
+<header class="main-header">
+  <nav class="nav-container">
+    <!-- Brand Text -->
+    <a href="homepage.html" style="text-decoration: none;">
+      <div class="brand-text">PROATHLETE</div>
+    </a>
+
+    <!-- Navigation Links -->
+    <ul class="nav-list">
+      <li class="nav-item dropdown">
+        <a href="#" class="dropdown-button">Sports</a>
+        <div class="dropdown-menu">
+          <a href="Basketball.html">
+            <div class="sport-mini-card">
+              <span class="sport-icon">🏀</span>
+              <h4>Basketball</h4>
+              <p>Training programs for basketball players and teams</p>
+            </div>
+          </a>
+          <a href="Soccer.html">
+            <div class="sport-mini-card">
+              <span class="sport-icon">⚽</span>
+              <h4>Soccer</h4>
+              <p>Specialized training for soccer athletes</p>
+            </div>
+          </a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="Features.html">Features</a></li>
+      <li class="nav-item"><a href="Pricing.html">Pricing</a></li>
+      <li class="nav-item"><a href="About.html">About</a></li>
+      <li class="nav-item"><a href="francais-home.html">Français</a></li>
+    </ul>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+      <a href="https://www.facebook.com/proathletebasketball/" target="_blank" aria-label="Facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a href="https://www.instagram.com/proathletebasketball/" target="_blank" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com/@proathlete5342" target="_blank" aria-label="YouTube">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+  </nav>
+</header>
+  
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <!-- Background gradient as base -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgb(0, 87, 118) 0%, rgba(0, 87, 118, 0.9) 100%); z-index: 1;"></div>
+    
+    <!-- Video overlay -->
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; opacity: 0.6;">
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Content overlay -->
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; z-index: 10;">
+      <h1 style="font-size: 4rem; font-weight: 700; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Less injuries, better performance</h1>
+      <p style="font-size: 1.5rem; font-weight: 400; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Evidence-based training for athletes</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// Ensure video plays properly
+document.addEventListener('DOMContentLoaded', function() {
+  const video = document.getElementById('heroVideo');
+  
+  video.addEventListener('loadeddata', function() {
+    video.play().catch(function(error) {
+      console.log('Video autoplay failed:', error);
+      // Fallback: hide video if it fails to play
+      video.style.opacity = '0';
+    });
+  });
+  
+  // Force play on user interaction if autoplay failed
+  document.addEventListener('click', function() {
+    if (video.paused) {
+      video.play().catch(function(error) {
+        console.log('Video play failed:', error);
+      });
+    }
+  }, { once: true });
+});
+</script>
+
+<!-- Main Content Section -->
+<section class="hero-homepage">
+  <div class="overlay">
+    <h1>Less injuries, better performance</h1>
+    <h2>Evidence-based, sport-specific training to keep athletes healthy and performing at their best.</h2>
+    
+    <!-- Features Grid -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+          <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="fas fa-shield-alt" style="color: white; font-size: 1.2rem;"></i>
+          </div>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">Injury Prevention</h3>
+        </div>
+        <p>Training, warm-up and recovery programs including neuromuscular exercises, built by sports medicine professionals to reduce the most common injuries in youth and elite athletes.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+          <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="fas fa-running" style="color: white; font-size: 1.2rem;"></i>
+          </div>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">Sport-Specific Programming</h3>
+        </div>
+        <p>Training tailored for basketball and soccer players (and more sports to come) with progressions, warm-ups, and strength programs.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+          <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="fas fa-users" style="color: white; font-size: 1.2rem;"></i>
+          </div>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">For Coaches & Athletes</h3>
+        </div>
+        <p>Tools for team-wide implementation or individual progress, on and off the court.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+          <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="fas fa-mobile-alt" style="color: white; font-size: 1.2rem;"></i>
+          </div>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">Easy to Use, Designed for Daily Use</h3>
+        </div>
+        <p>Access your personalized programs anywhere, anytime, with video demos and smart progress tracking.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+          <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="fas fa-chart-line" style="color: white; font-size: 1.2rem;"></i>
+          </div>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">Performance Data</h3>
+        </div>
+        <p>Visual dashboards help athletes monitor their progress, while coaches can view individual and team trends over time to optimize programming and results. Track key performance metrics like strength, mobility, endurance, and training load.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+          <div style="width: 40px; height: 40px; background: rgb(0, 87, 118); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="fas fa-heartbeat" style="color: white; font-size: 1.2rem;"></i>
+          </div>
+          <h3 style="margin: 0; color: #333; font-size: 1.3rem;">Injury Tracking</h3>
+        </div>
+        <p><strong>Athletes:</strong> Monitor your own activity and performance metrics over time.<br><br>
+        <strong>Coaches:</strong> Get a full overview of your team's activity, performance and injury reports.</p>
+      </div>
+    </div>
+
+    <h4>Trust PRO ATHLETE to keep your athletes healthy and performing at their best.</h4>
+    
+    <!-- Call to Action Buttons -->
+    <div style="margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="Features.html" class="btn-primary">Explore Features</a>
+      <a href="Pricing.html" class="btn-secondary">View Pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- Sports Preview Section -->
+<section style="background: #f8f9fa; padding: 6rem 2rem; text-align: center;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="font-size: 2.5rem; font-weight: 700; color: #333; margin-bottom: 1rem;">Preview Our Sports Programs</h2>
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 3rem;">Specialized training programs designed for different sports</p>
+    
+    <div class="sports-grid">
+      <a href="Basketball.html" class="sport-card">
+        <div class="sport-card-content">
+          <h3>🏀 Basketball</h3>
+          <p>Comprehensive basketball training programs focusing on injury prevention and performance enhancement for players of all levels.</p>
+        </div>
+      </a>
+      
+      <a href="Soccer.html" class="sport-card">
+        <div class="sport-card-content">
+          <h3>⚽ Soccer</h3>
+          <p>Soccer-specific training regimens designed to improve agility, strength, and reduce common soccer injuries.</p>
+        </div>
+      </a>
+      
+      <div class="sport-card" style="opacity: 0.6;">
+        <div class="sport-card-content">
+          <h3>🏃 More Sports</h3>
+          <p>Additional sports programs coming soon. Stay tuned for expanded coverage across multiple athletic disciplines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+  <div style="text-align: center; margin-bottom: 4rem;">
+    <h2 style="font-size: 2.5rem; font-weight: 700; color: #333; margin-bottom: 1rem;">What Coaches Are Saying</h2>
+    <p style="font-size: 1.2rem; color: #666;">Trusted by coaches and athletes worldwide</p>
+  </div>
+  
+  <div class="testimonial-row">
+    <div class="testimonial">
+      <h1>Testimonial</h1>
+      <blockquote>
+        « I've been using the app for over a year with excellent results. The programs are clear, 
+        progressive, and tailored to high-level play. The athletes are more motivated, more autonomous, 
+        and we've seen a real drop in injuries thanks to the built-in prevention exercises. It saves me 
+        time and truly enhances their on-court performance. I highly recommend this app to anyone 
+        working with dedicated young athletes.»
+      </blockquote>
+      <div class="author">
+        <img src="images/Maude-Archambault.jpg" alt="Maude Archambault" />
+        <div class="author-info">
+          <p><strong>Maude Archambault</strong><br>
+          Collège Montmorency women's D1 basketball head coach</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <h1>Testimonial</h1>
+      <blockquote>
+        « For our coaches who work with younger athletes, the PRO 
+        ATHLETE app allows them to execute various exercises and warm-
+        ups adapted to their age and specific to basketball. For our division 
+        1 athletes, they each have a subscription directly on their 
+        cellphones for their training sessions. Every exercise is described 
+        clearly and the videos help with proper movement execution. »
+      </blockquote>
+      <div class="author">
+        <img src="images/isabelle-chiasson-large.jpg" alt="Isabelle Chiasson" />
+        <div class="author-info">
+          <p><strong>Isabelle Chiasson</strong><br>
+          Basketball program director at St-Laurent High School and division 1 senior men's head coach</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="footer-left">
+    <a href="homepage.html"><img src="logos/White on DarkBlue.png" alt="Pro Athlete" class="logo"></a>
+    <p>&copy; PRO ATHLETE 2025. All rights reserved.</p>
+  </div>
+  <div class="footer-right">
+    <a href="ContactUs.html">Contact Us</a>
+    <a href="termsandcond.html">Privacy Policy and Terms and Conditions</a>
+  </div>
+</footer>
+
+<!--Scripts-->
+<script src="script.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+
+<!--Dynamic Content Loading-->
+<script>
+// Load dynamic content from markdown files
+fetch('content/home.md')
+  .then(res => res.text())
+  .then(text => {
+    const frontMatter = text.match(/---([\s\S]*?)---/);
+    if (frontMatter) {
+      const data = {};
+      frontMatter[1].split('\n').forEach(line => {
+        if (line.includes(':')) {
+          const [key, ...rest] = line.split(':');
+          data[key.trim()] = rest.join(':').trim();
+        }
+      });
+
+      // Update hero heading if available
+      if (data.hero_heading) {
+        document.querySelector('.hero-homepage h1').textContent = data.hero_heading;
+      }
+    }
+  })
+  .catch(err => console.log('Content loading optional:', err));
+
+console.log("ProAthlete Website Loaded");
+</script>
+</body>
+</html>
